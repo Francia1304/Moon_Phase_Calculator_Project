@@ -135,7 +135,7 @@ class MoonPhaseGUI(QMainWindow):
         central_widget.setLayout(main_layout)
         
         # Title
-        title_label = QLabel("🌙 Moon Phase Calculator 🌙")
+        title_label = QLabel(" MOON PHASE CALCULATOR ")
         title_label.setAlignment(Qt.AlignCenter)
         title_font = QFont("Arial", 20, QFont.Bold)
         title_label.setFont(title_font)

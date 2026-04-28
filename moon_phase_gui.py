@@ -78,10 +78,10 @@ class MoonPhaseGUI(QMainWindow):
         # Set background color
         self.setStyleSheet("""
             QMainWindow {
-                background-color: #2c3e50;
+                background-color: #FFD1DC;
             }
             QLabel {
-                color: #ecf0f1;
+                color: #800080;
                 font-size: 14px;
             }
             QGroupBox {
@@ -97,21 +97,22 @@ class MoonPhaseGUI(QMainWindow):
                 subcontrol-origin: margin;
                 left: 10px;
                 padding: 0 5px 0 5px;
+                color: #000;
             }
             QPushButton {
-                background-color: #3498db;
+                background-color: #f00198;
                 color: white;
                 border: none;
                 padding: 8px 16px;
                 border-radius: 5px;
                 font-size: 14px;
-                font-weight: bold;
+                font-weight: bold; 
             }
             QPushButton:hover {
-                background-color: #2980b9;
+                background-color: #8B0000;
             }
             QPushButton:pressed {
-                background-color: #21618c;
+                background-color: #301934;
             }
             QDateEdit {
                 background-color: white;
@@ -139,7 +140,7 @@ class MoonPhaseGUI(QMainWindow):
         title_label.setAlignment(Qt.AlignCenter)
         title_font = QFont("Arial", 20, QFont.Bold)
         title_label.setFont(title_font)
-        title_label.setStyleSheet("color: #f39c12; margin: 20px;")
+        title_label.setStyleSheet("color: #f00198; margin: 20px; font-size: 30px;")
         main_layout.addWidget(title_label)
         
         # Content layout (horizontal)
@@ -181,6 +182,7 @@ class MoonPhaseGUI(QMainWindow):
         # Create labels for moon information
         info_layout.addWidget(QLabel("Phase:"), 0, 0)
         self.phase_label = QLabel("-")
+        self.phase_label.setStyleSheet("color: #f00198; font-size: 20px;")
         self.phase_label.setObjectName("info_label")
         info_layout.addWidget(self.phase_label, 0, 1)
         
@@ -217,7 +219,7 @@ class MoonPhaseGUI(QMainWindow):
         
         # Status bar
         self.statusBar().showMessage("Ready")
-        self.statusBar().setStyleSheet("color: #ecf0f1; background-color: #34495e;")
+        self.statusBar().setStyleSheet("color: #000000; background-color: #f00198;")
         
         # Calculate initial phase
         self.show_today_phase()
@@ -247,7 +249,7 @@ class MoonPhaseGUI(QMainWindow):
             self.moon_widget.update_phase_image(phase_info['phase_name'])
             
             # Update status bar
-            self.statusBar().showMessage(f"Calculated phase for {target_date}", 3000)
+            self.statusBar().showMessage(f"Calculated phase for {target_date}", 0)
             
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to calculate moon phase:\n{str(e)}")
